@@ -82,14 +82,22 @@
 
 ```
 Interactive_computer/
-├── computer.c              # 主程式
-├── computer_function.c     # 函式實作
+├── src/
+│   ├── computer.c              # 解法一：讀一筆算一筆（switch-case）
+│   └── computer_function.c     # 解法二：先存進陣列，再用 compute() 計算
+├── .gitignore
 └── README.md
 ```
 
 ## 編譯與執行
 
+`src/` 裡的兩個檔案是兩種獨立的解法，各自有 `main`，要分開編譯，不能一起編。
+
 ```bash
-gcc -o computer computer.c computer_function.c
-./computer
+mkdir -p build
+gcc -o build/computer src/computer.c
+gcc -o build/computer_function src/computer_function.c
+./build/computer
 ```
+
+程式會讀到 EOF 才結束：手動輸入時，最後在新的一行按 `Ctrl+D`（Windows 按 `Ctrl+Z` 再按 Enter）。也可以把輸入存成檔案，用 `./build/computer < input.txt` 執行。
