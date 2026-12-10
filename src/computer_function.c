@@ -10,14 +10,7 @@ int main() {
   scanf("%d", &ans);
   int index=0;
   while(scanf("%d%d",&operand[index],&operator[index])!=EOF)
-  {
     index++;
-    if(index==MAXLEN)
-    {
-      ans=compute(ans,operand,operator,index);
-      index=0;
-    }
-  }
   ans=compute(ans,operand,operator,index);
   printf("%d",ans);
   return 0;
